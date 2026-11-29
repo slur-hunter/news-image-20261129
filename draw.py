@@ -173,21 +173,26 @@ def illo_school(d, x, y, s):
     d.rounded_rectangle([x + s * 0.06, y + s * 0.86, x + s * 0.16, y + s * 0.95], 3, fill=(30, 90, 160))
 
 
-def illo_riyadh(d, x, y, s):
-    d.rectangle([x, y, x + s, y + s], fill=(40, 44, 80))
-    d.ellipse([x + s * 0.68, y + s * 0.06, x + s * 0.86, y + s * 0.24], fill=(240, 230, 190))
-    # Kingdom Centre tower with arch
-    d.rectangle([x + s * 0.30, y + s * 0.28, x + s * 0.52, y + s * 0.98], fill=(90, 110, 150))
-    d.pieslice([x + s * 0.30, y + s * 0.16, x + s * 0.52, y + s * 0.40], 180, 360, fill=(40, 44, 80))
-    d.rectangle([x + s * 0.60, y + s * 0.45, x + s * 0.76, y + s * 0.98], fill=(70, 90, 130))
-    d.rectangle([x + s * 0.10, y + s * 0.60, x + s * 0.24, y + s * 0.98], fill=(60, 78, 115))
-    for wy in (0.50, 0.62, 0.74, 0.86):
-        d.rectangle([x + s * 0.34, y + s * wy, x + s * 0.48, y + s * (wy + 0.05)], fill=(255, 220, 120))
-    # intercept burst
-    cx, cy = x + s * 0.78, y + s * 0.22
-    for a in range(0, 360, 45):
-        d.line([cx, cy, cx + 14 * math.cos(math.radians(a)), cy + 14 * math.sin(math.radians(a))], fill=(255, 180, 60), width=2)
-    d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 220, 120))
+def illo_daviscup(d, x, y, s):
+    d.rectangle([x, y, x + s, y + s], fill=(52, 96, 140))
+    # indoor hard court, seen from the side
+    d.rectangle([x, y + int(s * 0.55), x + s, y + s], fill=(38, 110, 80))
+    d.rectangle([x, y, x + s, y + int(s * 0.55)], fill=(120, 170, 210))
+    d.line([x + s * 0.06, y + s * 0.55, x + s * 0.94, y + s * 0.55], fill=WHITE, width=2)
+    d.line([x + s * 0.06, y + s * 0.80, x + s * 0.94, y + s * 0.80], fill=WHITE, width=2)
+    # net across the middle
+    d.line([x + s * 0.50, y + s * 0.42, x + s * 0.50, y + s * 0.72], fill=WHITE, width=2)
+    d.line([x + s * 0.42, y + s * 0.42, x + s * 0.58, y + s * 0.42], fill=WHITE, width=3)
+    # players: two simple figures with rackets
+    for px_, col in ((0.22, (176, 30, 40)), (0.74, (201, 162, 39))):
+        cx = x + s * px_
+        d.ellipse([cx - 6, y + s * 0.58, cx + 6, y + s * 0.70], fill=(240, 220, 190))
+        d.rectangle([cx - 5, y + s * 0.70, cx + 5, y + s * 0.92], fill=col)
+        d.line([cx + 5, y + s * 0.74, cx + 14, y + s * 0.62], fill=(90, 60, 30), width=2)
+        d.ellipse([cx + 12, y + s * 0.56, cx + 22, y + s * 0.66], outline=(90, 60, 30), width=2)
+    # tennis ball over the net
+    d.ellipse([x + s * 0.44, y + s * 0.28, x + s * 0.56, y + s * 0.40], fill=(200, 230, 60), outline=WHITE, width=1)
+    d.arc([x + s * 0.46, y + s * 0.30, x + s * 0.54, y + s * 0.38], 300, 60, fill=WHITE, width=1)
 
 
 def illo_hormuz(d, x, y, s):
@@ -219,9 +224,9 @@ def illo_myanmar(d, x, y, s):
         d.polygon([(cx - s * wdt / 2, yy), (cx + s * wdt / 2, yy), (cx, yy - s * 0.09)], fill=(176, 120, 40))
         d.rectangle([cx - s * wdt * 0.32, yy, cx + s * wdt * 0.32, yy + s * 0.07], fill=(150, 90, 30))
     d.rectangle([cx - s * 0.10, y + s * 0.86, cx + s * 0.10, y + s * 0.98], fill=(150, 90, 30))
-    # smoke plume
-    for i, (sx, sy, r) in enumerate([(0.82, 0.30, 9), (0.86, 0.20, 12), (0.80, 0.10, 10)]):
-        d.ellipse([x + s * sx - r, y + s * sy - r, x + s * sx + r, y + s * sy + r], fill=(120, 115, 105))
+    # smoke plume: small, pale wisps, kept clear of the pagoda roof
+    for i, (sx, sy, r) in enumerate([(0.84, 0.28, 6), (0.87, 0.19, 8), (0.82, 0.10, 6)]):
+        d.ellipse([x + s * sx - r, y + s * sy - r, x + s * sx + r, y + s * sy + r], fill=(165, 160, 150))
     # village houses
     d.rectangle([x + s * 0.06, y + s * 0.78, x + s * 0.24, y + s * 0.95], fill=(190, 150, 90))
     d.polygon([(x + s * 0.03, y + s * 0.80), (x + s * 0.15, y + s * 0.68), (x + s * 0.27, y + s * 0.80)], fill=(140, 60, 40))
@@ -298,7 +303,7 @@ def illo_blackfriday(d, x, y, s):
 
 
 ILLOS = [illo_spain, illo_taiwan, illo_drones, illo_quake, illo_clinic, illo_school,
-         illo_riyadh, illo_hormuz, illo_myanmar, illo_victoria, illo_falklands,
+         illo_daviscup, illo_hormuz, illo_myanmar, illo_victoria, illo_falklands,
          illo_costa, illo_blackfriday]
 
 TAGCOL = {"OFFICIAL": (30, 110, 60), "CONFIRMED": NAVY, "REPORTED": (150, 110, 20), "CLAIM": RED}
@@ -323,9 +328,9 @@ FULL = [
     (6, "KUNAR, AFGHANISTAN", "CONFIRMED", "Blast beside a school kills 10, mostly children",
      "A mining explosives depot beside Shagai school blew up at 10:00; 110 wounded.",
      "WHY: UNICEF called for safe schools.", "Associated Press", 71, 35),
-    (7, "RIYADH, SAUDI ARABIA", "CONFIRMED", "Saudi defences intercept a missile aimed at Riyadh",
-     "The coalition said it downed a cruise missile aimed at Riyadh on Saturday.",
-     "WHY: Houthis claimed airport, energy sites.", "Reuters", 47, 25),
+    (7, "BOLOGNA, ITALY", "CONFIRMED", "Davis Cup final: Italy v Spain in Bologna",
+     "Spain swept Britain 2-0 in the semis; Italy edged Czechia 2-1.",
+     "WHY: Italy chase a fourth straight title.", "BBC / Flashscore", 11, 44),
     (8, "STRAIT OF HORMUZ", "CLAIM", "Iran says a tanker hit a mine east of Hormuz",
      "Iran's navy said a tanker hit a mine and caught fire; it claimed a drone downed.",
      "WHY: Neither claim is confirmed.", "Mehr / BBC", 56, 26),
@@ -360,7 +365,7 @@ ALSO = [
     (24, "Thousands rally in Georgia for the EU", "AFP", 45, 42),
     (25, "Albanian protests turn violent", "AP", 20, 41),
     (26, "France marches: 44,500 turn out", "Reuters", 2, 49),
-    (27, "China: 'reunification' cannot be stopped", "Beijing", 116, 40),
+    (27, "China: 'reunification' cannot be stopped", "Reported", 116, 40),
     (28, "Iran 'used Starlink' in attacks on US", "Wash. Post", 51, 35),
     (29, "Japan births rise after 11 years", "Reported", 139, 36),
     (30, "Somalia op kills two al-Shabaab leaders", "Reported", 46, 2),
@@ -370,10 +375,10 @@ ALSO = [
     (34, "World Liberty token falls ~50%", "Reported", -95, 38),
     (35, "College Board cyberattack exposes data", "Reported", -74, 41),
     (36, "Yemen ship hijack ends; crew safe", "Reported", 45, 12),
-    (37, "Davis Cup final tonight: Italy v Spain", "BBC", 11, 44),
+    (37, "Switzerland votes on easing arms exports", "Reuters", 8, 47),
 ]
 
-REGIONS = [("W. EUROPE", 6), ("E. EUROPE", 4), ("MIDDLE EAST", 7), ("E. ASIA", 4),
+REGIONS = [("W. EUROPE", 7), ("E. EUROPE", 4), ("MIDDLE EAST", 6), ("E. ASIA", 4),
            ("SE ASIA", 2), ("S. ASIA", 1), ("C. ASIA", 1), ("OCEANIA", 2),
            ("N. AMERICA", 5), ("S. AMERICA", 2), ("AFRICA", 3)]
 assert sum(c for _, c in REGIONS) == len(FULL) + len(ALSO) == 37
@@ -392,7 +397,7 @@ TIMELINE = [("23:58", "Taipei", "Taiwan count ends"),
             ("09:00", "Madrid", "Spain polls open"),
             ("Evening", "Melbourne", "Victoria result"),
             ("15:00", "Bologna", "Davis Cup final"),
-            ("Evening", "Riyadh", "Missile intercept")]
+            ("12:00", "Bern", "Swiss polls close")]
 
 DATECHECK = [
     "Thanksgiving was 26 Nov (USA) — not 29 Nov.",
@@ -542,9 +547,9 @@ def main():
     for cont in continents:
         d.polygon([proj(lo, la) for lo, la in cont], fill=(196, 205, 170), outline=(120, 130, 100))
     # pin repulsion: min separation 26px. The Middle East cluster (Moscow/Gaza/
-    # Riyadh/Hormuz/Kunar) is too tight at this map scale, so crowded pins get a
+    # Hormuz/Kunar) is too tight at this map scale, so crowded pins get a
     # small leader offset first, then repulsion spreads the rest.
-    OFF = {3: (0, -4), 5: (-14, 10), 7: (10, 12), 8: (18, -8), 6: (16, 4),
+    OFF = {3: (0, -4), 5: (-14, 10), 8: (18, -8), 6: (16, 4),
            12: (-8, 8), 13: (8, -8), 4: (-6, -6)}
     pins = []
     for st in FULL:
